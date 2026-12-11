@@ -2,13 +2,13 @@
    Cache versionado: troque CACHE_NAME ao mudar os arquivos do shell. */
 "use strict";
 
-var CACHE_NAME = "rta-pwa-v2";
+var CACHE_NAME = "rta-pwa-v3";
 var CORE_ASSETS = [
   "./",
   "index.html",
   "manifest.webmanifest",
   "assets/css/style.css",
-  "assets/js/app.js",
+  "assets/js/app.js?v=3",
   "data/config.json",
   "assets/img/hero-fachada.webp",
   "assets/img/hero-vitrine.webp",
