@@ -2,7 +2,7 @@
    Cache versionado: troque CACHE_NAME ao mudar os arquivos do shell. */
 "use strict";
 
-var CACHE_NAME = "rta-pwa-v1";
+var CACHE_NAME = "rta-pwa-v2";
 var CORE_ASSETS = [
   "./",
   "index.html",

@@ -44,7 +44,18 @@
       <div class="hero-acoes">
         <a class="btn btn-dourado" href="#pontos">Ver os pontos</a>
         <a class="btn btn-claro" data-whats="Olá! Vim pelo site da RTA e quero ajuda para encontrar um ponto comercial." href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
-        <button class="btn btn-claro" id="btnInstalar" type="button" hidden>Instalar o app</button>
+        <button class="btn btn-claro" id="btnInstalar" type="button">Instalar o app</button>
+      </div>
+      <div class="painel-instalar" id="painelInstalar" hidden role="dialog" aria-labelledby="painelInstalarTitulo">
+        <button class="painel-instalar-fechar" type="button" id="painelInstalarFechar" aria-label="Fechar instruções de instalação">×</button>
+        <h3 id="painelInstalarTitulo">Instalar o app da RTA</h3>
+        <p>Nada instala sozinho: escolha o caminho do seu aparelho e confirme a instalação.</p>
+        <ul>
+          <li data-navegador="android-chrome"><strong>Chrome no Android:</strong> toque no menu <strong>⋮</strong> → <strong>“Instalar app”</strong> ou <strong>“Adicionar à tela inicial”</strong>.</li>
+          <li data-navegador="samsung"><strong>Samsung Internet:</strong> toque no menu → <strong>“Adicionar página à tela inicial”</strong>.</li>
+          <li data-navegador="ios"><strong>iPhone / Safari:</strong> toque em <strong>Compartilhar</strong> → <strong>“Adicionar à Tela de Início”</strong>.</li>
+          <li data-navegador="desktop"><strong>Computador (Chrome / Edge):</strong> clique no ícone de instalar na barra de endereço.</li>
+        </ul>
       </div>
     </div>
     <div class="hero-legenda" id="heroLegenda" aria-hidden="true">Fachada</div>
