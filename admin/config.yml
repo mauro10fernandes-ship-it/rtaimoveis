@@ -10,12 +10,8 @@
 backend:
   name: github
   repo: mauro10fernandes-ship-it/rtaimoveis
+  auth_methods: [token]
   branch: main
-  # O login com o GitHub precisa de um serviço de autenticação (OAuth).
-  # Depois de configurar o seu (veja o README.md, seção "Login do painel"),
-  # descomente as duas linhas abaixo e coloque o endereço do seu serviço:
-  # base_url: https://SEU-SERVICO-DE-AUTENTICACAO
-  # auth_endpoint: auth
 
 # Pasta onde as fotos enviadas pelo painel são guardadas no repositório
 media_folder: "assets/img/uploads"
@@ -23,8 +19,8 @@ media_folder: "assets/img/uploads"
 public_folder: "assets/img/uploads"
 
 locale: "pt"
-site_url: ""
-display_url: ""
+site_url: "https://mauro10fernandes-ship-it.github.io/rtaimoveis/"
+display_url: "https://mauro10fernandes-ship-it.github.io/rtaimoveis/"
 logo_url: ""
 
 collections:
