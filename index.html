@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RTA Escritório Imobiliário — Pontos Comerciais</title>
+<meta name="description" content="Venda de pontos comerciais em Brasília e região: restaurantes, padarias, cafeterias, salões e mais. RTA Escritório Imobiliário, CRECI 8ª Região/DF nº 6.538.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23c9a45c' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="RTA Escritório Imobiliário — início">
+    <span class="marca-sigla">RTA</span>
+    <span class="marca-nome">Escritório Imobiliário</span>
+  </a>
+  <nav class="menu" aria-label="Navegação principal">
+    <a href="#pontos">Pontos comerciais</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="btn btn-dourado btn-topo" data-whats="Olá! Vim pelo site da RTA e quero informações sobre os pontos comerciais à venda." href="#" target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<!-- HERO cinematográfica controlada pelo scroll -->
+<section class="hero" id="inicio" aria-label="Apresentação">
+  <div class="hero-palco">
+    <img class="hero-img" data-camada="0" src="assets/img/hero-fachada.webp" alt="Fachada de ponto comercial">
+    <img class="hero-img" data-camada="1" src="assets/img/hero-vitrine.webp" alt="Vitrine de ponto comercial">
+    <img class="hero-img" data-camada="2" src="assets/img/hero-interior.webp" alt="Interior de ponto comercial">
+    <div class="hero-veu"></div>
+    <div class="hero-texto">
+      <p class="hero-eyebrow">RTA Escritório Imobiliário · Brasília/DF</p>
+      <h1>Pontos comerciais<br>prontos para o seu negócio</h1>
+      <p class="hero-sub" id="heroSub">Restaurantes, padarias, cafeterias, salões e muito mais, com faturamento, aluguel e área informados em cada anúncio.</p>
+      <div class="hero-acoes">
+        <a class="btn btn-dourado" href="#pontos">Ver os pontos</a>
+        <a class="btn btn-claro" data-whats="Olá! Vim pelo site da RTA e quero ajuda para encontrar um ponto comercial." href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-legenda" id="heroLegenda" aria-hidden="true">Fachada</div>
+    <div class="hero-role" aria-hidden="true"><span>Role para entrar</span><span class="hero-seta">↓</span></div>
+    <div class="hero-progresso" aria-hidden="true"><span id="heroBarra"></span></div>
+  </div>
+</section>
+
+<main>
+  <!-- BUSCA + VITRINE -->
+  <section class="secao" id="pontos">
+    <div class="container">
+      <p class="eyebrow">Vitrine</p>
+      <h2>Pontos comerciais à venda</h2>
+      <p class="secao-sub">Somente venda de pontos comerciais. Use a busca e os filtros para encontrar o ramo, o bairro e o investimento certos para você.</p>
+
+      <form class="busca" id="busca" role="search">
+        <label class="campo campo-texto">
+          <span>Buscar</span>
+          <input type="search" id="fTexto" placeholder="Ex.: padaria, Asa Sul, 511…" autocomplete="off">
+        </label>
+        <label class="campo">
+          <span>Ramo</span>
+          <select id="fRamo"><option value="">Todos os ramos</option></select>
+        </label>
+        <label class="campo">
+          <span>Bairro / cidade</span>
+          <select id="fBairro"><option value="">Todos</option></select>
+        </label>
+        <label class="campo">
+          <span>Investimento</span>
+          <select id="fPreco">
+            <option value="">Qualquer valor</option>
+            <option value="0-150000">Até R$ 150 mil</option>
+            <option value="150000-350000">R$ 150 mil a R$ 350 mil</option>
+            <option value="350000-700000">R$ 350 mil a R$ 700 mil</option>
+            <option value="700000-1500000">R$ 700 mil a R$ 1,5 milhão</option>
+            <option value="1500000-">Acima de R$ 1,5 milhão</option>
+          </select>
+        </label>
+        <label class="campo">
+          <span>Área mínima</span>
+          <select id="fArea">
+            <option value="">Qualquer área</option>
+            <option value="50">50 m² ou mais</option>
+            <option value="100">100 m² ou mais</option>
+            <option value="200">200 m² ou mais</option>
+            <option value="400">400 m² ou mais</option>
+          </select>
+        </label>
+        <label class="campo">
+          <span>Ordenar por</span>
+          <select id="fOrdem">
+            <option value="destaque">Destaques primeiro</option>
+            <option value="menor">Menor investimento</option>
+            <option value="maior">Maior investimento</option>
+            <option value="area">Maior área</option>
+            <option value="liquido">Maior faturamento líquido</option>
+          </select>
+        </label>
+      </form>
+
+      <p class="contador" id="contador" role="status"></p>
+      <div class="grade" id="grade"></div>
+      <p class="vazio" id="vazio" hidden>Nenhum ponto encontrado com esses filtros. Tente ampliar a busca ou fale com a RTA no WhatsApp.</p>
+      <div class="ver-mais-wrap">
+        <button class="btn btn-escuro" id="verMais" type="button">Ver mais pontos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="secao secao-escura" id="sobre">
+    <div class="container sobre-grid">
+      <div>
+        <p class="eyebrow">Sobre</p>
+        <h2 id="sobreNome">RTA Escritório Imobiliário</h2>
+        <p id="sobreTexto"></p>
+        <ul class="sobre-dados">
+          <li><strong>CRECI</strong><span id="sobreCreci"></span></li>
+          <li><strong>Atuação</strong><span id="sobreCidade"></span></li>
+          <li><strong>Especialidade</strong><span>Venda de pontos comerciais</span></li>
+        </ul>
+      </div>
+      <img class="sobre-foto" id="sobreFoto" src="assets/img/escritorio.webp" alt="Escritório da RTA">
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="secao" id="contato">
+    <div class="container contato-grid">
+      <div>
+        <p class="eyebrow">Contato</p>
+        <h2>Fale com a RTA</h2>
+        <p class="secao-sub">Preencha ao lado e a mensagem abre pronta no seu WhatsApp. Se preferir, use os canais diretos:</p>
+        <ul class="contato-lista">
+          <li><strong>WhatsApp / celular</strong><a id="contatoWhats" href="#" target="_blank" rel="noopener"></a></li>
+          <li><strong>E-mail</strong><a id="contatoEmail" href="#"></a></li>
+          <li><strong>Telefax</strong><span id="contatoFax"></span></li>
+        </ul>
+      </div>
+      <form class="form" id="formContato">
+        <label class="campo"><span>Seu nome</span><input id="cNome" type="text" placeholder="Como podemos te chamar?" autocomplete="name"></label>
+        <label class="campo"><span>Ponto de interesse</span><input id="cPonto" type="text" placeholder="Ex.: Padaria — Asa Sul (código 511)"></label>
+        <label class="campo"><span>Mensagem</span><textarea id="cMsg" rows="4" placeholder="Quero mais informações e agendar uma visita."></textarea></label>
+        <button class="btn btn-dourado btn-grande" type="submit">Enviar pelo WhatsApp</button>
+        <p class="form-nota">Ao enviar, o WhatsApp abre com a mensagem preenchida. Nada é guardado neste site.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="container rodape-grid">
+    <div>
+      <p class="marca marca-rodape"><span class="marca-sigla">RTA</span><span class="marca-nome">Escritório Imobiliário</span></p>
+      <p id="rodapeCreci"></p>
+    </div>
+    <nav aria-label="Links do rodapé">
+      <a href="#pontos">Pontos comerciais</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+      <a href="admin/">Área administrativa</a>
+    </nav>
+    <div>
+      <p><a id="rodapeEmail" href="#"></a></p>
+      <p><a id="rodapeWhats" href="#" target="_blank" rel="noopener"></a></p>
+      <p id="rodapeFax"></p>
+    </div>
+  </div>
+  <div class="container rodape-base">
+    <p>© <span id="ano"></span> RTA Escritório Imobiliário. Valores e faturamentos informados pelos anunciantes; confirme as condições antes de fechar negócio.</p>
+  </div>
+</footer>
+
+<a class="whats-flutuante" data-whats="Olá! Vim pelo site da RTA e quero informações sobre os pontos comerciais." href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.4 7L5 29l7.3-1.9c1.2.5 2.4.7 3.7.7 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3zm0 21.6c-1.2 0-2.4-.3-3.5-.9l-.3-.2-2.6.7.7-2.5-.2-.3c-.7-1.1-1-2.3-1-3.6C9.1 11.9 12.2 9 16 9s6.9 2.9 6.9 6.8-3.1 8.8-6.9 8.8zm3.8-6.3c-.2-.1-1.2-.6-1.4-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-2-.9-3.4-2.2-4.2-3.8-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.6-1.5c-.2-.4-.3-.3-.5-.3h-.4c-.2 0-.4.1-.6.3-.9.9-1 2.2-.2 3.8.9 1.9 2.4 3.7 4.3 4.9 1.5 1 2.6 1.3 3.4 1.1.6-.1 1.2-.5 1.4-1 .1-.4.1-.7.1-.8l-.1-.2z"/></svg>
+</a>
+
+<!-- DETALHE -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+  <div class="modal-fundo" data-fechar></div>
+  <article class="modal-caixa">
+    <button class="modal-fechar" type="button" data-fechar aria-label="Fechar detalhes">×</button>
+    <div class="galeria">
+      <img id="galeriaImg" src="" alt="">
+      <button class="galeria-seta galeria-antes" id="galeriaAntes" type="button" aria-label="Foto anterior">‹</button>
+      <button class="galeria-seta galeria-depois" id="galeriaDepois" type="button" aria-label="Próxima foto">›</button>
+      <span class="galeria-contador" id="galeriaContador"></span>
+    </div>
+    <div class="modal-corpo">
+      <p class="eyebrow" id="modalCodigo"></p>
+      <h3 id="modalTitulo"></h3>
+      <p class="modal-local" id="modalLocal"></p>
+      <p class="modal-valor" id="modalValor"></p>
+      <dl class="modal-numeros" id="modalNumeros"></dl>
+      <p class="modal-obs" id="modalObs"></p>
+      <div class="modal-acoes">
+        <a class="btn btn-dourado btn-grande" id="modalWhats" href="#" target="_blank" rel="noopener">Tenho interesse — WhatsApp</a>
+        <button class="btn btn-escuro btn-grande" id="modalVisita" type="button">Agendar uma visita</button>
+      </div>
+    </div>
+  </article>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

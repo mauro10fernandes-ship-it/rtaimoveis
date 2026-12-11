@@ -1,0 +1,87 @@
+# ============================================================
+# PAINEL ADMINISTRATIVO — RTA Escritório Imobiliário
+# ============================================================
+# ATENÇÃO, MAURO: troque a linha "repo:" abaixo pelo seu
+# repositório do GitHub, no formato SEU-USUARIO/SEU-REPOSITORIO.
+# Exemplo: repo: maurofernandes/rta-pontos-comerciais
+# Veja o passo a passo completo no README.md.
+# ============================================================
+
+backend:
+  name: github
+  repo: SEU-USUARIO/SEU-REPOSITORIO
+  branch: main
+  # O login com o GitHub precisa de um serviço de autenticação (OAuth).
+  # Depois de configurar o seu (veja o README.md, seção "Login do painel"),
+  # descomente as duas linhas abaixo e coloque o endereço do seu serviço:
+  # base_url: https://SEU-SERVICO-DE-AUTENTICACAO
+  # auth_endpoint: auth
+
+# Pasta onde as fotos enviadas pelo painel são guardadas no repositório
+media_folder: "assets/img/uploads"
+# Caminho gravado no site para essas fotos
+public_folder: "assets/img/uploads"
+
+locale: "pt"
+site_url: ""
+display_url: ""
+logo_url: ""
+
+collections:
+  # ---------------- Pontos comerciais ----------------
+  - name: "pontos"
+    label: "Pontos comerciais"
+    files:
+      - name: "lista"
+        label: "Lista de pontos comerciais"
+        file: "data/pontos.json"
+        fields:
+          - label: "Pontos comerciais"
+            name: "pontos"
+            widget: "list"
+            summary: "{{fields.codigo}} — {{fields.ramo}} ({{fields.bairro}}) — R$ {{fields.valor}}"
+            fields:
+              - { label: "Código", name: "codigo", widget: "string" }
+              - { label: "Ramo de atividade", name: "ramo", widget: "string" }
+              - { label: "Bairro", name: "bairro", widget: "string" }
+              - { label: "Endereço", name: "endereco", widget: "string" }
+              - { label: "Cidade", name: "cidade", widget: "string", default: "Brasília" }
+              - { label: "Valor de venda (R$)", name: "valor", widget: "number", value_type: "int" }
+              - { label: "Aluguel mensal do espaço (R$)", name: "aluguel", widget: "number", value_type: "int", required: false }
+              - { label: "Área (m²)", name: "area", widget: "number", value_type: "int", required: false }
+              - { label: "Faturamento diário (R$)", name: "faturamento_diario", widget: "number", value_type: "int", required: false }
+              - { label: "Faturamento líquido (R$)", name: "faturamento_liquido", widget: "number", value_type: "int", required: false }
+              - { label: "Funcionários", name: "funcionarios", widget: "string", required: false }
+              - { label: "Observações", name: "observacoes", widget: "text", required: false }
+              - { label: "Destaque na vitrine", name: "destaque", widget: "boolean", default: false }
+              - { label: "Publicado no site", name: "publicado", widget: "boolean", default: true }
+              - label: "Situação"
+                name: "situacao"
+                widget: "select"
+                options: ["Disponível", "Reservado", "Vendido"]
+                default: "Disponível"
+              - label: "Fotos (2: fachada e interior)"
+                name: "fotos"
+                widget: "list"
+                min: 2
+                max: 2
+                field: { label: "Foto", name: "foto", widget: "image" }
+
+  # ---------------- Configurações do site ----------------
+  - name: "configuracoes"
+    label: "Configurações do site"
+    files:
+      - name: "geral"
+        label: "Dados do corretor e do site"
+        file: "data/config.json"
+        fields:
+          - { label: "Nome da empresa", name: "nome", widget: "string" }
+          - { label: "Slogan", name: "slogan", widget: "string", required: false }
+          - { label: "Cidade / região de atuação", name: "cidade", widget: "string" }
+          - { label: "CRECI", name: "creci", widget: "string" }
+          - { label: "E-mail", name: "email", widget: "string" }
+          - { label: "WhatsApp (só números, com 55 e DDD)", name: "whatsapp", widget: "string" }
+          - { label: "WhatsApp para exibição", name: "whatsapp_exibicao", widget: "string" }
+          - { label: "Telefax", name: "telefax", widget: "string", required: false }
+          - { label: "Texto da seção Sobre", name: "sobre", widget: "text" }
+          - { label: "Foto da seção Sobre", name: "foto_sobre", widget: "image", required: false }
