@@ -266,4 +266,76 @@ if (typeof document !== "undefined") {
       window.open(linkWhats(estado.config.whatsapp, partes.join(" ")), "_blank");
     });
   });
+
+  /* ---------- Instalar como app (PWA) ----------
+     O botão aparece SEMPRE (exceto já instalado), sem depender do
+     beforeinstallprompt — esse evento nem sempre dispara (falta de
+     engajamento, prompt já dispensado, navegador embutido etc.).
+     No clique: se houver evento guardado, abre o prompt nativo;
+     se não houver, mostra o painel com o caminho manual por
+     navegador. Nada instala sozinho: sempre pede confirmação. */
+  (function instalarApp() {
+    var btn = document.getElementById("btnInstalar");
+    var dica = document.getElementById("dicaIos");
+    var painel = document.getElementById("painelInstalar");
+    if (!btn) return;
+    var emApp = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true;
+    if (emApp) { btn.hidden = true; if (painel) painel.hidden = true; return; }
+    var ua = navigator.userAgent || "";
+    var ehIOS = /iphone|ipad|ipod/i.test(ua) && !window.MSStream;
+    var ehSamsung = /samsungbrowser/i.test(ua);
+    var ehAndroid = /android/i.test(ua);
+    var evento = null;
+    function mostrarPainel() {
+      if (!painel) return;
+      var chave = ehIOS ? "ios" : ehSamsung ? "samsung" :
+        ehAndroid ? "android-chrome" : "desktop";
+      var itens = painel.querySelectorAll("li[data-navegador]");
+      for (var i = 0; i < itens.length; i++) {
+        itens[i].classList.toggle("ativo", itens[i].getAttribute("data-navegador") === chave);
+      }
+      painel.hidden = false;
+    }
+    function fecharPainel() { if (painel) painel.hidden = true; }
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      evento = e;
+    });
+    window.addEventListener("appinstalled", function () {
+      evento = null;
+      btn.hidden = true;
+      fecharPainel();
+    });
+    btn.addEventListener("click", function () {
+      if (evento) {
+        evento.prompt();
+        if (evento.userChoice) {
+          evento.userChoice.then(function (escolha) {
+            evento = null;
+            if (escolha && escolha.outcome === "accepted") btn.hidden = true;
+            else mostrarPainel();
+          }).catch(function () { mostrarPainel(); });
+        } else { mostrarPainel(); }
+      } else {
+        mostrarPainel();
+      }
+    });
+    var fecharPainelBtn = document.getElementById("painelInstalarFechar");
+    if (fecharPainelBtn) fecharPainelBtn.addEventListener("click", fecharPainel);
+    if (ehIOS && dica) {
+      dica.hidden = false;
+      var fechar = document.getElementById("dicaIosFechar");
+      if (fechar) fechar.addEventListener("click", function () { dica.hidden = true; });
+    }
+    // Service worker: caminhos relativos, funciona em subpasta (GitHub Pages).
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").then(function (reg) {
+          if (reg && reg.update) reg.update();
+        }).catch(function () {});
+      });
+    }
+  })();
+
 }
