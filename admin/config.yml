@@ -9,7 +9,7 @@
 
 backend:
   name: github
-  repo: SEU-USUARIO/SEU-REPOSITORIO
+  repo: mauro10fernandes-ship-it/rtaimoveis
   branch: main
   # O login com o GitHub precisa de um serviço de autenticação (OAuth).
   # Depois de configurar o seu (veja o README.md, seção "Login do painel"),
